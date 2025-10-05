@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RID System - Login</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .form-transition {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="min-h-screen gradient-bg flex items-center justify-center p-4">
+    <!-- Container Principal -->
+    <div class="w-full max-w-md">
+        <!-- Logo e Título -->
+        <div class="text-center mb-8">
+            <div class="w-16 h-16 bg-white rounded-xl flex items-center justify-center mx-auto mb-4 shadow-lg">
+                <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+            </div>
+            <h1 class="text-3xl font-bold text-white mb-2">RID System</h1>
+            <p class="text-blue-100">Sistema de Gestão de Desvios e Incidentes</p>
+        </div>
+
+        <!-- Card de Login/Cadastro -->
+        <div class="bg-white rounded-2xl shadow-2xl overflow-hidden">
+            <!-- Abas -->
+            <div class="flex">
+                <button id="loginTab" class="flex-1 py-4 px-6 text-center font-semibold bg-blue-600 text-white transition-colors">
+                    Login
+                </button>
+                <button id="cadastroTab" class="flex-1 py-4 px-6 text-center font-semibold bg-gray-100 text-gray-600 hover:bg-gray-200 transition-colors">
+                    Cadastro
+                </button>
+            </div>
+
+            <!-- Formulário de Login -->
+            <div id="loginForm" class="p-8 form-transition">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Bem-vindo de volta!</h2>
+                
+                <form id="formLogin" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">CPF</label>
+                        <input type="text" id="cpfLogin" required placeholder="000.000.000-00" maxlength="14" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Senha</label>
+                        <div class="relative">
+                            <input type="password" id="senhaLogin" required placeholder="••••••••" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors pr-12">
+                            <button type="button" id="toggleSenhaLogin" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                            <span class="ml-2 text-sm text-gray-600">Lembrar de mim</span>
+                        </label>
+                        <button type="button" id="esqueceuSenhaBtn" class="text-sm text-blue-600 hover:text-blue-700">Esqueceu a senha?</button>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-lg">
+                        Entrar
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">
+                        Não tem uma conta? 
+                        <button id="irParaCadastro" class="text-blue-600 hover:text-blue-700 font-semibold">Cadastre-se</button>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Formulário de Cadastro -->
+            <div id="cadastroForm" class="p-8 form-transition hidden">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Criar nova conta</h2>
+                
+                <form id="formCadastro" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Nome</label>
+                            <input type="text" required placeholder="Seu nome" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-2">Sobrenome</label>
+                            <input type="text" required placeholder="Seu sobrenome" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">CPF</label>
+                        <input type="text" id="cpfCadastro" required placeholder="000.000.000-00" maxlength="14" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="emailCadastro" required placeholder="seu.email@empresa.com" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Empresa/Organização</label>
+                        <input type="text" required placeholder="Nome da sua empresa" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Setor</label>
+                        <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                            <option value="">Selecione seu setor</option>
+                            <option value="adm">ADM</option>
+                            <option value="m-movel">M. MÓVEL</option>
+                            <option value="m-fixa">M. FIXA</option>
+                            <option value="m-eletrica">M. ELÉTRICA</option>
+                            <option value="producao">PRODUÇÃO</option>
+                            <option value="mina">MINA</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Senha</label>
+                        <div class="relative">
+                            <input type="password" id="senhaCadastro" required placeholder="••••••••" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors pr-12">
+                            <button type="button" id="toggleSenhaCadastro" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Mínimo 8 caracteres</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Confirmar Senha</label>
+                        <input type="password" id="confirmarSenha" required placeholder="••••••••" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                    </div>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" required class="mt-1 rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <span class="ml-2 text-sm text-gray-600">
+                            Eu concordo com os 
+                            <a href="#" class="text-blue-600 hover:text-blue-700">Termos de Uso</a> 
+                            e 
+                            <a href="#" class="text-blue-600 hover:text-blue-700">Política de Privacidade</a>
+                        </span>
+                    </div>
+
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors shadow-lg">
+                        Criar Conta
+                    </button>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">
+                        Já tem uma conta? 
+                        <button id="irParaLogin" class="text-blue-600 hover:text-blue-700 font-semibold">Faça login</button>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Informações adicionais -->
+        <div class="mt-8 text-center text-white text-sm">
+            <p class="mb-2">🔒 Seus dados estão seguros conosco</p>
+            <p>© 2024 RID System. Todos os direitos reservados.</p>
+        </div>
+    </div>
+
+    <!-- Modal de Redefinir Senha -->
+    <div id="modalRedefinirSenha" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md">
+            <!-- Etapa 1: Solicitar Email -->
+            <div id="etapaEmail" class="p-8">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1721 9z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Redefinir Senha</h3>
+                    <p class="text-gray-600">Digite seu email cadastrado para receber o código de verificação</p>
+                </div>
+
+                <form id="formSolicitarCodigo" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                        <input type="email" id="emailRecuperacao" required placeholder="seu.email@empresa.com" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <button type="button" id="cancelarRecuperacao" class="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            Cancelar
+                        </button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                            Enviar Código
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Etapa 2: Verificar Código -->
+            <div id="etapaCodigo" class="p-8 hidden">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Código Enviado!</h3>
+                    <p class="text-gray-600">Digite o código de 4 dígitos enviado para:</p>
+                    <p class="text-blue-600 font-semibold" id="emailEnviado"></p>
+                </div>
+
+                <form id="formVerificarCodigo" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2 text-center">Código de Verificação</label>
+                        <div class="flex justify-center space-x-3">
+                            <input type="text" id="codigo1" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                            <input type="text" id="codigo2" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                            <input type="text" id="codigo3" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                            <input type="text" id="codigo4" maxlength="1" class="w-12 h-12 text-center text-2xl font-bold border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                        </div>
+                        <p class="text-center text-sm text-gray-500 mt-2">
+                            Código de demonstração: <span class="font-bold text-blue-600" id="codigoDemo"></span>
+                        </p>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="button" id="reenviarCodigo" class="text-blue-600 hover:text-blue-700 text-sm font-medium">
+                            Não recebeu? Reenviar código
+                        </button>
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <button type="button" id="voltarEmail" class="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors">
+                            Voltar
+                        </button>
+                        <button type="submit" class="flex-1 bg-blue-600 text-white px-4 py-3 rounded-lg hover:bg-blue-700 transition-colors">
+                            Verificar
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Etapa 3: Nova Senha -->
+            <div id="etapaNovaSenha" class="p-8 hidden">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <svg class="w-8 h-8 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Código Verificado!</h3>
+                    <p class="text-gray-600">Agora digite sua nova senha</p>
+                </div>
+
+                <form id="formNovaSenha" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Nova Senha</label>
+                        <div class="relative">
+                            <input type="password" id="novaSenha" required placeholder="••••••••" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors pr-12">
+                            <button type="button" id="toggleNovaSenha" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 hover:text-gray-700">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Mínimo 8 caracteres</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Confirmar Nova Senha</label>
+                        <input type="password" id="confirmarNovaSenha" required placeholder="••••••••" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors">
+                    </div>
+
+                    <button type="submit" class="w-full bg-purple-600 text-white px-4 py-3 rounded-lg hover:bg-purple-700 transition-colors">
+                        Redefinir Senha
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Página Principal (inicialmente oculta) -->
+    <div id="paginaPrincipal" class="hidden">
+        <!-- Todo o conteúdo da página principal será inserido aqui após o login -->
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elementos das abas
+            const loginTab = document.getElementById('loginTab');
+            const cadastroTab = document.getElementById('cadastroTab');
+            const loginForm = document.getElementById('loginForm');
+            const cadastroForm = document.getElementById('cadastroForm');
+
+            // Botões para alternar entre formulários
+            const irParaCadastro = document.getElementById('irParaCadastro');
+            const irParaLogin = document.getElementById('irParaLogin');
+
+            // Função para mostrar formulário de login
+            function mostrarLogin() {
+                loginTab.classList.add('bg-blue-600', 'text-white');
+                loginTab.classList.remove('bg-gray-100', 'text-gray-600');
+                cadastroTab.classList.add('bg-gray-100', 'text-gray-600');
+                cadastroTab.classList.remove('bg-blue-600', 'text-white');
+                
+                loginForm.classList.remove('hidden');
+                cadastroForm.classList.add('hidden');
+            }
+
+            // Função para mostrar formulário de cadastro
+            function mostrarCadastro() {
+                cadastroTab.classList.add('bg-blue-600', 'text-white');
+                cadastroTab.classList.remove('bg-gray-100', 'text-gray-600');
+                loginTab.classList.add('bg-gray-100', 'text-gray-600');
+                loginTab.classList.remove('bg-blue-600', 'text-white');
+                
+                cadastroForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+
+            // Event listeners para as abas
+            loginTab.addEventListener('click', mostrarLogin);
+            cadastroTab.addEventListener('click', mostrarCadastro);
+            irParaCadastro.addEventListener('click', mostrarCadastro);
+            irParaLogin.addEventListener('click', mostrarLogin);
+
+            // Toggle para mostrar/ocultar senha
+            function togglePassword(inputId, buttonId) {
+                const input = document.getElementById(inputId);
+                const button = document.getElementById(buttonId);
+                
+                button.addEventListener('click', function() {
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        button.innerHTML = `
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"></path>
+                            </svg>
+                        `;
+                    } else {
+                        input.type = 'password';
+                        button.innerHTML = `
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                            </svg>
+                        `;
+                    }
+                });
+            }
+
+            togglePassword('senhaLogin', 'toggleSenhaLogin');
+            togglePassword('senhaCadastro', 'toggleSenhaCadastro');
+
+            // Função para redirecionar para a página principal
+            function redirecionarParaPaginaPrincipal(nomeUsuario) {
+                // Simular carregamento
+                const loadingMessage = document.createElement('div');
+                loadingMessage.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+                loadingMessage.innerHTML = `
+                    <div class="bg-white rounded-lg p-8 text-center">
+                        <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
+                        <p class="text-gray-700">Carregando sistema...</p>
+                    </div>
+                `;
+                document.body.appendChild(loadingMessage);
+
+                setTimeout(() => {
+                    // Remover a tela de loading
+                    document.body.removeChild(loadingMessage);
+                    
+                    // Carregar a página principal completa
+                    carregarPaginaPrincipal(nomeUsuario);
+                }, 2000);
+            }
+
+            // Função para carregar a página principal do RID System
+            function carregarPaginaPrincipal(nomeUsuario) {
+                document.body.innerHTML = `
+                    <!-- Header -->
+                    <header class="bg-white shadow-sm border-b border-gray-200">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="flex justify-between items-center h-16">
+                                <div class="flex items-center space-x-3">
+                                    <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                        </svg>
+                                    </div>
+                                    <h1 class="text-xl font-bold text-gray-900">RID System</h1>
+                                </div>
+                                <nav class="hidden md:flex space-x-8">
+                                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Dashboard</a>
+                                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Relatórios</a>
+                                    <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Configurações</a>
+                                </nav>
+                                <div class="flex items-center space-x-4">
+                                    <button id="novoRidBtn" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+                                        Novo RID
+                                    </button>
+                                    <div class="flex items-center space-x-2">
+                                        <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+                                            <span class="text-blue-600 font-semibold text-sm">${nomeUsuario.charAt(0).toUpperCase()}</span>
+                                        </div>
+                                        <span class="text-sm text-gray-700">${nomeUsuario}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- Hero Section -->
+                    <section class="gradient-bg text-white py-20">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                                Sistema de Gestão de<br>
+                                <span class="text-yellow-300">Desvios e Incidentes</span>
+                            </h2>
+                            <p class="text-xl mb-8 text-blue-100 max-w-3xl mx-auto">
+                                Registre, monitore e analise desvios e incidentes de forma eficiente. 
+                                Mantenha sua organização segura e em conformidade.
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                <button id="criarNovoRidBtn" class="bg-white text-blue-600 px-8 py-3 rounded-lg font-semibold hover:bg-gray-100 transition-colors">
+                                    Criar Novo RID
+                                </button>
+                                <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-blue-600 transition-colors">
+                                    Ver Relatórios
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Stats Section -->
+                    <section class="py-16 bg-white">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                                <div class="text-center">
+                                    <div class="stats-counter text-4xl font-bold text-blue-600 mb-2">247</div>
+                                    <p class="text-gray-600">RIDs Registrados</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="stats-counter text-4xl font-bold text-green-600 mb-2">189</div>
+                                    <p class="text-gray-600">Resolvidos</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="stats-counter text-4xl font-bold text-yellow-600 mb-2">42</div>
+                                    <p class="text-gray-600">Em Andamento</p>
+                                </div>
+                                <div class="text-center">
+                                    <div class="stats-counter text-4xl font-bold text-red-600 mb-2">16</div>
+                                    <p class="text-gray-600">Críticos</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Features Section -->
+                    <section class="py-20 bg-gray-50">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center mb-16">
+                                <h3 class="text-3xl font-bold text-gray-900 mb-4">Funcionalidades Principais</h3>
+                                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                                    Tudo que você precisa para gerenciar desvios e incidentes de forma profissional
+                                </p>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-6">
+                                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4"></path>
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-xl font-semibold text-gray-900 mb-4">Registro Rápido</h4>
+                                    <p class="text-gray-600 mb-6">
+                                        Interface intuitiva para registro rápido de desvios e incidentes com campos personalizáveis.
+                                    </p>
+                                    <button class="text-blue-600 font-semibold hover:text-blue-700">
+                                        Saiba mais →
+                                    </button>
+                                </div>
+
+                                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-6">
+                                        <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-xl font-semibold text-gray-900 mb-4">Análise Avançada</h4>
+                                    <p class="text-gray-600 mb-6">
+                                        Dashboards e relatórios detalhados para identificar padrões e tendências nos incidentes.
+                                    </p>
+                                    <button class="text-green-600 font-semibold hover:text-green-700">
+                                        Saiba mais →
+                                    </button>
+                                </div>
+
+                                <div class="bg-white p-8 rounded-xl shadow-lg card-hover">
+                                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-6">
+                                        <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                        </svg>
+                                    </div>
+                                    <h4 class="text-xl font-semibold text-gray-900 mb-4">Acompanhamento</h4>
+                                    <p class="text-gray-600 mb-6">
+                                        Sistema de workflow para acompanhar o progresso e garantir que nada seja esquecido.
+                                    </p>
+                                    <button class="text-purple-600 font-semibold hover:text-purple-700">
+                                        Saiba mais →
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Recent RIDs Section -->
+                    <section class="py-20 bg-white">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="flex justify-between items-center mb-8">
+                                <h3 class="text-2xl font-bold text-gray-900">RIDs Recentes</h3>
+                                <button class="text-blue-600 hover:text-blue-700 font-semibold">Ver todos</button>
+                            </div>
+                            
+                            <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                                <div class="overflow-x-auto">
+                                    <table class="w-full">
+                                        <thead class="bg-gray-50">
+                                            <tr>
+                                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">ID</th>
+                                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Tipo</th>
+                                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Descrição</th>
+                                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Status</th>
+                                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Data</th>
+                                                <th class="px-6 py-4 text-left text-sm font-semibold text-gray-900">Ações</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody class="divide-y divide-gray-200">
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="px-6 py-4 text-sm font-medium text-gray-900">#RID-2024-001</td>
+                                                <td class="px-6 py-4 text-sm text-gray-600">Incidente</td>
+                                                <td class="px-6 py-4 text-sm text-gray-600">Falha no equipamento de segurança</td>
+                                                <td class="px-6 py-4">
+                                                    <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">
+                                                        Crítico
+                                                    </span>
+                                                </td>
+                                                <td class="px-6 py-4 text-sm text-gray-600">15/01/2024</td>
+                                                <td class="px-6 py-4">
+                                                    <button class="text-blue-600 hover:text-blue-700 text-sm font-medium">Ver detalhes</button>
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="px-6 py-4 text-sm font-medium text-gray-900">#RID-2024-002</td>
+                                                <td class="px-6 py-4 text-sm text-gray-600">Desvio</td>
+                                                <td class="px-6 py-4 text-sm text-gray-600">Procedimento não seguido corretamente</td>
+                                                <td class="px-6 py-4">
+                                                    <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">
+                                                        Em andamento
+                                                    </span>
+                                                </td>
+                                                <td class="px-6 py-4 text-sm text-gray-600">14/01/2024</td>
+                                                <td class="px-6 py-4">
+                                                    <button class="text-blue-600 hover:text-blue-700 text-sm font-medium">Ver detalhes</button>
+                                                </td>
+                                            </tr>
+                                            <tr class="hover:bg-gray-50">
+                                                <td class="px-6 py-4 text-sm font-medium text-gray-900">#RID-2024-003</td>
+                                                <td class="px-6 py-4 text-sm text-gray-600">Incidente</td>
+                                                <td class="px-6 py-4 text-sm text-gray-600">Acidente menor no laboratório</td>
+                                                <td class="px-6 py-4">
+                                                    <span class="inline-flex px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">
+                                                        Resolvido
+                                                    </span>
+                                                </td>
+                                                <td class="px-6 py-4 text-sm text-gray-600">13/01/2024</td>
+                                                <td class="px-6 py-4">
+                                                    <button class="text-blue-600 hover:text-blue-700 text-sm font-medium">Ver detalhes</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Footer -->
+                    <footer class="bg-gray-900 text-white py-12">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                                <div>
+                                    <div class="flex items-center space-x-3 mb-4">
+                                        <div class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center">
+                                            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                            </svg>
+                                        </div>
+                                        <span class="text-lg font-bold">RID System</span>
+                                    </div>
+                                    <p class="text-gray-400">
+                                        Sistema completo para gestão de desvios e incidentes organizacionais.
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-4">Produto</h4>
+                                    <ul class="space-y-2 text-gray-400">
+                                        <li><a href="#" class="hover:text-white">Funcionalidades</a></li>
+                                        <li><a href="#" class="hover:text-white">Preços</a></li>
+                                        <li><a href="#" class="hover:text-white">Integrações</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-4">Suporte</h4>
+                                    <ul class="space-y-2 text-gray-400">
+                                        <li><a href="#" class="hover:text-white">Documentação</a></li>
+                                        <li><a href="#" class="hover:text-white">Contato</a></li>
+                                        <li><a href="#" class="hover:text-white">Treinamento</a></li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-4">Empresa</h4>
+                                    <ul class="space-y-2 text-gray-400">
+                                        <li><a href="#" class="hover:text-white">Sobre</a></li>
+                                        <li><a href="#" class="hover:text-white">Blog</a></li>
+                                        <li><a href="#" class="hover:text-white">Carreiras</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                                <p>&copy; 2024 RID System. Todos os direitos reservados.</p>
+                            </div>
+                        </div>
+                    </footer>
+
+                    <!-- Página de Novo RID (inicialmente oculta) -->
+                    <div id="novoRidPage" class="hidden">
+                        <!-- Header da página de novo RID -->
+                        <header class="bg-white shadow-sm border-b border-gray-200">
+                            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                                <div class="flex justify-between items-center h-16">
+                                    <div class="flex items-center space-x-3">
+                                        <button id="voltarBtn" class="text-gray-600 hover:text-gray-900">
+                                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                                            </svg>
+                                        </button>
+                                        <div class="w-10 h-10 bg-blue-600 rounded-lg flex items-center justify-center">
+                                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                            </svg>
+                                        </div>
+                                        <h1 class="text-xl font-bold text-gray-900">Novo RID</h1>
+                                    </div>
+                                    <div class="text-sm text-gray-500">
+                                        ID: #RID-2024-<span id="ridNumber">004</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </header>
+
+                        <!-- Formulário de Novo RID -->
+                        <div class="min-h-screen bg-gray-50 py-8">
+                            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                                    <div class="px-8 py-6 bg-gradient-to-r from-blue-600 to-purple-600 text-white">
+                                        <h2 class="text-2xl font-bold">Registro de Desvio/Incidente</h2>
+                                        <p class="text-blue-100 mt-2">Preencha todos os campos obrigatórios para registrar o RID</p>
+                                    </div>
+
+                                    <form id="ridForm" class="p-8 space-y-8">
+                                        <!-- Informações do Emitente -->
+                                        <div class="border-b border-gray-200 pb-8">
+                                            <h3 class="text-lg font-semibold text-gray-900 mb-6">Informações do Emitente</h3>
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                <div>
+                                                    <label class="block text-sm font-medium text-gray-700 mb-2">Emitente *</label>
+                                                    <input type="text" required placeholder="Digite seu nome completo" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                                </div>
+                                                <div>
+                                                    <label class="block text-sm font-medium text-gray-700 mb-2">Tipo de Contrato *</label>
+                                                    <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                                        <option value="">Selecione o tipo de contrato</option>
+                                                        <option value="funcionario">Funcionário</option>
+                                                        <option value="terceiro-contratado">Terceiro Contratado</option>
+                                                        <option value="terceiro-eventual">Terceiro Eventual</option>
+                                                        <option value="visitante">Visitante</option>
+                                                    </select>
+                                                </div>
+                                                <div>
+                                                    <label class="block text-sm font-medium text-gray-700 mb-2">Unidade *</label>
+                                                    <input type="text" required placeholder="Digite qual filial (ex: Filial São Paulo)" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                                </div>
+                                                <div>
+                                                    <label class="block text-sm font-medium text-gray-700 mb-2">Setor Emitente *</label>
+                                                    <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                                        <option value="">Selecione o setor</option>
+                                                        <option value="adm">ADM</option>
+                                                        <option value="m-movel">M. Móvel</option>
+                                                        <option value="m-fixa">M. Fixa</option>
+                                                        <option value="m-eletrica">M. Elétrica</option>
+                                                        <option value="producao">Produção</option>
+                                                        <option value="mina">Mina</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Data e Classificação -->
+                                        <div class="border-b border-gray-200 pb-8">
+                                            <h3 class="text-lg font-semibold text-gray-900 mb-6">Data e Classificação</h3>
+                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                                <div>
+                                                    <label class="block text-sm font-medium text-gray-700 mb-2">Data *</label>
+                                                    <input type="date" id="dataOcorrencia" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                                </div>
+                                                <div>
+                                                    <label class="block text-sm font-medium text-gray-700 mb-2">Incidente ou Desvio *</label>
+                                                    <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                                        <option value="">Selecione o tipo</option>
+                                                        <option value="condicao-risco">Condição de Risco</option>
+                                                        <option value="desvio-comportamental">Desvio Comportamental</option>
+                                                        <option value="dano-material">Dano Material</option>
+                                                        <option value="quase-acidente">Quase Acidente</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Detalhes da Ocorrência -->
+                                        <div class="border-b border-gray-200 pb-8">
+                                            <h3 class="text-lg font-semibold text-gray-900 mb-6">Detalhes da Ocorrência</h3>
+                                            <div class="space-y-6">
+                                                <div>
+                                                    <label class="block text-sm font-medium text-gray-700 mb-2">Local da Ocorrência *</label>
+                                                    <input type="text" required placeholder="Digite o local específico onde ocorreu o evento" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                                </div>
+                                                <div>
+                                                    <label class="block text-sm font-medium text-gray-700 mb-2">Descrição da Ocorrência *</label>
+                                                    <textarea required rows="5" placeholder="Descreva detalhadamente o que aconteceu, como aconteceu e as circunstâncias envolvidas..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                                                </div>
+                                                <div>
+                                                    <label class="block text-sm font-medium text-gray-700 mb-2">Ação Imediata *</label>
+                                                    <textarea required rows="4" placeholder="Descreva as ações que foram tomadas imediatamente após o ocorrido..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Status -->
+                                        <div class="border-b border-gray-200 pb-8">
+                                            <h3 class="text-lg font-semibold text-gray-900 mb-6">Status</h3>
+                                            <div>
+                                                <label class="block text-sm font-medium text-gray-700 mb-2">Status *</label>
+                                                <select required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                                    <option value="">Selecione o status</option>
+                                                    <option value="vencido">Vencido</option>
+                                                    <option value="corrigido">Corrigido</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <!-- Botão de Envio -->
+                                        <div class="pt-8">
+                                            <button type="submit" class="w-full bg-blue-600 text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-blue-700 transition-colors shadow-lg">
+                                                Enviar RID
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <style>
+                        body {
+                            box-sizing: border-box;
+                        }
+                        .gradient-bg {
+                            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                        }
+                        .card-hover {
+                            transition: transform 0.3s ease, box-shadow 0.3s ease;
+                        }
+                        .card-hover:hover {
+                            transform: translateY(-5px);
+                            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+                        }
+                        .stats-counter {
+                            font-family: 'Inter', sans-serif;
+                            font-weight: 700;
+                        }
+                    </style>
+                `;
+
+                // Reativar funcionalidades da página principal
+                inicializarPaginaPrincipal();
+            }
+
+            // Função para inicializar funcionalidades da página principal
+            function inicializarPaginaPrincipal() {
+                // Estado da aplicação
+                let currentPage = 'home';
+
+                // Função para mostrar página
+                function showPage(page) {
+                    if (page === 'home') {
+                        // Mostrar todos os elementos da home exceto a página de novo RID
+                        document.querySelectorAll('body > *:not(#novoRidPage)').forEach(el => {
+                            el.style.display = '';
+                        });
+                        document.getElementById('novoRidPage').classList.add('hidden');
+                        currentPage = 'home';
+                    } else if (page === 'novoRid') {
+                        // Esconder todos os elementos da home
+                        document.querySelectorAll('body > *:not(#novoRidPage):not(script)').forEach(el => {
+                            el.style.display = 'none';
+                        });
+                        document.getElementById('novoRidPage').classList.remove('hidden');
+                        currentPage = 'novoRid';
+                    }
+                }
+
+                // Animação dos contadores de estatísticas
+                function animateCounters() {
+                    const counters = document.querySelectorAll('.stats-counter');
+                    counters.forEach(counter => {
+                        const target = parseInt(counter.textContent);
+                        let current = 0;
+                        const increment = target / 50;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= target) {
+                                counter.textContent = target;
+                                clearInterval(timer);
+                            } else {
+                                counter.textContent = Math.floor(current);
+                            }
+                        }, 30);
+                    });
+                }
+
+                // Executar animação dos contadores
+                setTimeout(animateCounters, 500);
+
+                // Botões da página inicial
+                const buttons = document.querySelectorAll('button');
+                buttons.forEach(button => {
+                    button.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        
+                        if (this.textContent.includes('Novo RID') || this.textContent.includes('Criar Novo RID')) {
+                            showPage('novoRid');
+                        } else if (this.textContent.includes('Ver Relatórios') || this.textContent.includes('Ver todos')) {
+                            alert('Abrindo página de relatórios...');
+                        } else if (this.textContent.includes('Ver detalhes')) {
+                            alert('Abrindo detalhes do RID...');
+                        } else if (this.textContent.includes('Saiba mais')) {
+                            alert('Mais informações sobre esta funcionalidade...');
+                        }
+                    });
+                });
+
+                // Botão voltar da página de novo RID
+                const voltarBtn = document.getElementById('voltarBtn');
+                if (voltarBtn) {
+                    voltarBtn.addEventListener('click', function() {
+                        showPage('home');
+                    });
+                }
+
+                // Auto-preencher data atual
+                const dataInput = document.getElementById('dataOcorrencia');
+                if (dataInput) {
+                    const hoje = new Date();
+                    const dataFormatada = hoje.toISOString().split('T')[0];
+                    dataInput.value = dataFormatada;
+                }
+
+                // Formulário de novo RID
+                const ridForm = document.getElementById('ridForm');
+                if (ridForm) {
+                    ridForm.addEventListener('submit', function(e) {
+                        e.preventDefault();
+                        
+                        // Simular salvamento
+                        const loadingBtn = e.target.querySelector('button[type="submit"]');
+                        const originalText = loadingBtn.textContent;
+                        loadingBtn.textContent = 'Enviando RID...';
+                        loadingBtn.disabled = true;
+                        
+                        setTimeout(() => {
+                            alert('RID enviado com sucesso!\nID: #RID-2024-004\nStatus: Aguardando análise');
+                            loadingBtn.textContent = originalText;
+                            loadingBtn.disabled = false;
+                            showPage('home');
+                        }, 2000);
+                    });
+                }
+            }
+
+            // Sistema de armazenamento local para usuários
+            const usuariosDB = {
+                salvar: function(cpf, email, nome, sobrenome, empresa, setor, senha) {
+                    const usuarios = JSON.parse(localStorage.getItem('ridSystemUsers') || '{}');
+                    usuarios[cpf] = {
+                        email: email,
+                        nome: nome,
+                        sobrenome: sobrenome,
+                        empresa: empresa,
+                        setor: setor,
+                        senha: senha,
+                        dataCadastro: new Date().toISOString()
+                    };
+                    localStorage.setItem('ridSystemUsers', JSON.stringify(usuarios));
+                },
+                
+                buscarPorCPF: function(cpf) {
+                    const usuarios = JSON.parse(localStorage.getItem('ridSystemUsers') || '{}');
+                    return usuarios[cpf] || null;
+                },
+                
+                buscarPorEmail: function(email) {
+                    const usuarios = JSON.parse(localStorage.getItem('ridSystemUsers') || '{}');
+                    for (let cpf in usuarios) {
+                        if (usuarios[cpf].email === email) {
+                            return { cpf: cpf, ...usuarios[cpf] };
+                        }
+                    }
+                    return null;
+                }
+            };
+
+            // Formatação automática do CPF
+            function formatarCPF(input) {
+                input.addEventListener('input', function(e) {
+                    let value = e.target.value.replace(/\D/g, '');
+                    if (value.length <= 11) {
+                        value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                        value = value.replace(/(\d{3})(\d)/, '$1.$2');
+                        value = value.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+                        e.target.value = value;
+                    }
+                });
+            }
+
+            const cpfLogin = document.getElementById('cpfLogin');
+            const cpfCadastro = document.getElementById('cpfCadastro');
+            
+            if (cpfLogin) formatarCPF(cpfLogin);
+            if (cpfCadastro) formatarCPF(cpfCadastro);
+
+            // Sistema de recuperação de senha com 3 etapas
+            const modalRedefinirSenha = document.getElementById('modalRedefinirSenha');
+            const esqueceuSenhaBtn = document.getElementById('esqueceuSenhaBtn');
+            const cancelarRecuperacao = document.getElementById('cancelarRecuperacao');
+            
+            // Elementos das etapas
+            const etapaEmail = document.getElementById('etapaEmail');
+            const etapaCodigo = document.getElementById('etapaCodigo');
+            const etapaNovaSenha = document.getElementById('etapaNovaSenha');
+            
+            // Variáveis de controle
+            let codigoGerado = '';
+            let emailRecuperacao = '';
+            let usuarioRecuperacao = null;
+
+            // Função para mostrar etapa específica
+            function mostrarEtapa(etapa) {
+                etapaEmail.classList.add('hidden');
+                etapaCodigo.classList.add('hidden');
+                etapaNovaSenha.classList.add('hidden');
+                
+                if (etapa === 'email') {
+                    etapaEmail.classList.remove('hidden');
+                } else if (etapa === 'codigo') {
+                    etapaCodigo.classList.remove('hidden');
+                } else if (etapa === 'novaSenha') {
+                    etapaNovaSenha.classList.remove('hidden');
+                }
+            }
+
+            // Função para resetar modal
+            function resetarModal() {
+                mostrarEtapa('email');
+                document.getElementById('emailRecuperacao').value = '';
+                document.querySelectorAll('#etapaCodigo input[type="text"]').forEach(input => input.value = '');
+                document.getElementById('novaSenha').value = '';
+                document.getElementById('confirmarNovaSenha').value = '';
+                codigoGerado = '';
+                emailRecuperacao = '';
+                usuarioRecuperacao = null;
+            }
+
+            // Abrir modal
+            esqueceuSenhaBtn.addEventListener('click', function() {
+                resetarModal();
+                modalRedefinirSenha.classList.remove('hidden');
+            });
+
+            // Fechar modal
+            cancelarRecuperacao.addEventListener('click', function() {
+                modalRedefinirSenha.classList.add('hidden');
+                resetarModal();
+            });
+
+            // Fechar modal clicando fora
+            modalRedefinirSenha.addEventListener('click', function(e) {
+                if (e.target === modalRedefinirSenha) {
+                    modalRedefinirSenha.classList.add('hidden');
+                    resetarModal();
+                }
+            });
+
+            // ETAPA 1: Solicitar código por email
+            document.getElementById('formSolicitarCodigo').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('emailRecuperacao').value;
+                
+                if (!email) {
+                    alert('Por favor, digite um email válido.');
+                    return;
+                }
+
+                // Verificar se o email existe no sistema
+                const usuario = usuariosDB.buscarPorEmail(email);
+                
+                if (!usuario) {
+                    alert('Email não encontrado no sistema. Verifique se o email está correto ou cadastre-se primeiro.');
+                    return;
+                }
+
+                // Simular envio de email
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Enviando...';
+                submitBtn.disabled = true;
+
+                setTimeout(() => {
+                    // Gerar código de 4 dígitos
+                    codigoGerado = Math.floor(1000 + Math.random() * 9000).toString();
+                    emailRecuperacao = email;
+                    usuarioRecuperacao = usuario;
+                    
+                    // Mostrar código na interface (apenas para demonstração)
+                    document.getElementById('codigoDemo').textContent = codigoGerado;
+                    document.getElementById('emailEnviado').textContent = email;
+                    
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                    
+                    // Ir para próxima etapa automaticamente
+                    mostrarEtapa('codigo');
+                    
+                    // Focar no primeiro campo de código
+                    codigoInputs[0].focus();
+                    
+                    // Mostrar notificação de sucesso
+                    alert(`Código de verificação enviado!
+
+📧 Destinatário: ${email}
+👤 Nome: ${usuario.nome} ${usuario.sobrenome}
+🔢 Código: ${codigoGerado}
+
+⚠️ DEMO: Em um sistema real, o código seria enviado por email e não seria exibido na tela.`);
+                }, 2000);
+            });
+
+            // ETAPA 2: Verificar código
+            // Configurar navegação automática entre campos de código
+            const codigoInputs = [
+                document.getElementById('codigo1'),
+                document.getElementById('codigo2'),
+                document.getElementById('codigo3'),
+                document.getElementById('codigo4')
+            ];
+
+            codigoInputs.forEach((input, index) => {
+                input.addEventListener('input', function(e) {
+                    // Permitir apenas números
+                    e.target.value = e.target.value.replace(/[^0-9]/g, '');
+                    
+                    // Mover para próximo campo automaticamente
+                    if (e.target.value && index < codigoInputs.length - 1) {
+                        codigoInputs[index + 1].focus();
+                    }
+                });
+
+                input.addEventListener('keydown', function(e) {
+                    // Voltar para campo anterior com backspace
+                    if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                        codigoInputs[index - 1].focus();
+                    }
+                });
+            });
+
+            // Botão voltar para email
+            document.getElementById('voltarEmail').addEventListener('click', function() {
+                mostrarEtapa('email');
+            });
+
+            // Botão reenviar código
+            document.getElementById('reenviarCodigo').addEventListener('click', function() {
+                if (!emailRecuperacao) return;
+                
+                // Gerar novo código
+                codigoGerado = Math.floor(1000 + Math.random() * 9000).toString();
+                document.getElementById('codigoDemo').textContent = codigoGerado;
+                
+                // Limpar campos
+                codigoInputs.forEach(input => input.value = '');
+                codigoInputs[0].focus();
+                
+                alert(`Novo código enviado para ${emailRecuperacao}!\n\n🔢 Novo código: ${codigoGerado}`);
+            });
+
+            // Formulário de verificar código
+            document.getElementById('formVerificarCodigo').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Juntar código digitado
+                const codigoDigitado = codigoInputs.map(input => input.value).join('');
+                
+                if (codigoDigitado.length !== 4) {
+                    alert('Por favor, digite o código completo de 4 dígitos.');
+                    codigoInputs[0].focus();
+                    return;
+                }
+
+                if (codigoDigitado !== codigoGerado) {
+                    alert('Código incorreto. Verifique e tente novamente.');
+                    codigoInputs.forEach(input => {
+                        input.value = '';
+                        input.classList.add('border-red-500');
+                    });
+                    codigoInputs[0].focus();
+                    
+                    // Remover borda vermelha após 3 segundos
+                    setTimeout(() => {
+                        codigoInputs.forEach(input => input.classList.remove('border-red-500'));
+                    }, 3000);
+                    return;
+                }
+
+                // Código correto - ir para próxima etapa
+                mostrarEtapa('novaSenha');
+            });
+
+            // ETAPA 3: Definir nova senha
+            // Toggle para mostrar/ocultar nova senha
+            document.getElementById('toggleNovaSenha').addEventListener('click', function() {
+                const input = document.getElementById('novaSenha');
+                const button = this;
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    button.innerHTML = `
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.878 9.878L3 3m6.878 6.878L21 21"></path>
+                        </svg>
+                    `;
+                } else {
+                    input.type = 'password';
+                    button.innerHTML = `
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                    `;
+                }
+            });
+
+            // Formulário de nova senha
+            document.getElementById('formNovaSenha').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const novaSenha = document.getElementById('novaSenha').value;
+                const confirmarSenha = document.getElementById('confirmarNovaSenha').value;
+                
+                if (!novaSenha || !confirmarSenha) {
+                    alert('Por favor, preencha todos os campos.');
+                    return;
+                }
+
+                if (novaSenha.length < 8) {
+                    alert('A senha deve ter pelo menos 8 caracteres.');
+                    return;
+                }
+
+                if (novaSenha !== confirmarSenha) {
+                    alert('As senhas não coincidem.');
+                    return;
+                }
+
+                // Simular salvamento da nova senha
+                const submitBtn = e.target.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Salvando...';
+                submitBtn.disabled = true;
+
+                setTimeout(() => {
+                    // Atualizar senha no banco de dados local
+                    if (usuarioRecuperacao) {
+                        const usuarios = JSON.parse(localStorage.getItem('ridSystemUsers') || '{}');
+                        usuarios[usuarioRecuperacao.cpf].senha = novaSenha;
+                        localStorage.setItem('ridSystemUsers', JSON.stringify(usuarios));
+                    }
+                    
+                    alert(`Senha redefinida com sucesso!
+
+✅ Nova senha salva para: ${usuarioRecuperacao.nome} ${usuarioRecuperacao.sobrenome}
+📧 Email: ${emailRecuperacao}
+
+Você já pode fazer login com sua nova senha.`);
+                    
+                    // Fechar modal e resetar
+                    modalRedefinirSenha.classList.add('hidden');
+                    resetarModal();
+                    
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }, 2000);
+            });
+
+            // Formulário de Login
+            document.getElementById('formLogin').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const cpf = document.getElementById('cpfLogin').value;
+                const senha = e.target.querySelector('input[type="password"]').value;
+                
+                // Validação simples
+                if (!cpf || !senha) {
+                    alert('Por favor, preencha todos os campos.');
+                    return;
+                }
+
+                // Validar formato do CPF
+                if (cpf.length !== 14) {
+                    alert('Por favor, digite um CPF válido.');
+                    return;
+                }
+
+                // Verificar credenciais
+                const usuario = usuariosDB.buscarPorCPF(cpf);
+                
+                if (!usuario) {
+                    alert('CPF não encontrado. Verifique seus dados ou cadastre-se primeiro.');
+                    return;
+                }
+
+                if (usuario.senha !== senha) {
+                    alert('Senha incorreta. Tente novamente ou use "Esqueceu a senha?"');
+                    return;
+                }
+
+                // Login bem-sucedido
+                const nomeCompleto = `${usuario.nome} ${usuario.sobrenome}`;
+                redirecionarParaPaginaPrincipal(nomeCompleto);
+            });
+
+            // Formulário de Cadastro
+            document.getElementById('formCadastro').addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const nome = e.target.querySelector('input[placeholder="Seu nome"]').value;
+                const sobrenome = e.target.querySelector('input[placeholder="Seu sobrenome"]').value;
+                const cpf = document.getElementById('cpfCadastro').value;
+                const email = document.getElementById('emailCadastro').value;
+                const empresa = e.target.querySelector('input[placeholder="Nome da sua empresa"]').value;
+                const setor = e.target.querySelector('select').value;
+                const senha = document.getElementById('senhaCadastro').value;
+                const confirmarSenha = document.getElementById('confirmarSenha').value;
+                const termos = e.target.querySelector('input[type="checkbox"]').checked;
+                
+                // Validações
+                if (!nome || !sobrenome || !cpf || !email || !empresa || !setor || !senha || !confirmarSenha) {
+                    alert('Por favor, preencha todos os campos.');
+                    return;
+                }
+
+                if (cpf.length !== 14) {
+                    alert('Por favor, digite um CPF válido.');
+                    return;
+                }
+
+                // Verificar se CPF já existe
+                if (usuariosDB.buscarPorCPF(cpf)) {
+                    alert('Este CPF já está cadastrado no sistema.');
+                    return;
+                }
+
+                // Verificar se email já existe
+                if (usuariosDB.buscarPorEmail(email)) {
+                    alert('Este email já está cadastrado no sistema.');
+                    return;
+                }
+
+                if (senha.length < 8) {
+                    alert('A senha deve ter pelo menos 8 caracteres.');
+                    return;
+                }
+
+                if (senha !== confirmarSenha) {
+                    alert('As senhas não coincidem.');
+                    return;
+                }
+
+                if (!termos) {
+                    alert('Você deve concordar com os Termos de Uso e Política de Privacidade.');
+                    return;
+                }
+
+                // Salvar usuário no sistema
+                usuariosDB.salvar(cpf, email, nome, sobrenome, empresa, setor, senha);
+                
+                alert(`Cadastro realizado com sucesso!
+
+✅ Nome: ${nome} ${sobrenome}
+📧 Email: ${email}
+🏢 Empresa: ${empresa}
+📋 Setor: ${setor}
+
+Você já pode fazer login no sistema.`);
+
+                // Redirecionar para login
+                mostrarLogin();
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'989a3b4731f11ab7',t:'MTc1OTYzOTEyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
